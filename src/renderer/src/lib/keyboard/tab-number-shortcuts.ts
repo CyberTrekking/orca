@@ -71,7 +71,7 @@ export function activateTabNumberShortcut(index: number, workspaceId?: string): 
   const worktreeId = target.worktreeId
   const runtimeEnvironmentId = runtimeEnvironmentIdOrLocalUnlessTwin(store, worktreeId)
   store.focusGroup(worktreeId, target.groupId)
-  store.activateTab(target.id)
+  store.activateTab(target.id, { worktreeId })
 
   if (target.contentType === 'terminal') {
     // Why: a tab-wide focus or host activation picks the first split pane.
@@ -98,7 +98,7 @@ export function activateTabNumberShortcut(index: number, workspaceId?: string): 
         environmentId: runtimeEnvironmentId
       })
     }
-    store.setActiveBrowserTab(target.entityId)
+    store.setActiveBrowserTab(target.entityId, worktreeId)
     store.setActiveTabType('browser', worktreeId)
     return true
   }
@@ -114,7 +114,7 @@ export function activateTabNumberShortcut(index: number, workspaceId?: string): 
     return true
   }
 
-  store.setActiveFile(target.entityId)
+  store.setActiveFile(target.entityId, worktreeId)
   store.setActiveTabType('editor', worktreeId)
   return true
 }

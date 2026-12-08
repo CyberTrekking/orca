@@ -164,10 +164,14 @@ export function createBrowserTabFocusActions(
         entry.contentType === 'browser' && entry.entityId === tabId
       // The owner's bucket holds the tab; scan every workspace only for a stray entry.
       const ownerWorktreeId = targetWorktreeId ?? workspace?.worktreeId
-      const item =
-        (ownerWorktreeId
-          ? get().unifiedTabsByWorktree[ownerWorktreeId]?.find(isBrowserTab)
-          : null) ?? Object.values(get().unifiedTabsByWorktree).flat().find(isBrowserTab)
+      const ownedItem = ownerWorktreeId
+        ? get().unifiedTabsByWorktree[ownerWorktreeId]?.find(isBrowserTab)
+        : undefined
+      if (ownedItem) {
+        get().activateTab(ownedItem.id, { worktreeId: ownerWorktreeId })
+        return
+      }
+      const item = Object.values(get().unifiedTabsByWorktree).flat().find(isBrowserTab)
       if (item) {
         get().activateTab(item.id)
       }
