@@ -19,11 +19,11 @@ export function useFloatingTerminalInitialFocusEffects({
       return
     }
     focusTerminalTabSurface(activeTerminalId, null, {
-      // A pane menu can focus its group before its portaled content takes keyboard focus.
+      // A split's "+" or pane menu focuses its group before its portaled content takes keyboard focus.
       shouldFocus: () =>
         !document.body.hasAttribute('data-tab-create-menu-open') &&
         !document.activeElement?.closest(
-          '[data-pane-actions-menu-trigger][data-state="open"],[data-slot="dropdown-menu-content"]'
+          '[data-pane-actions-menu-trigger][data-state="open"],[data-contextual-tour-target="tab-create-menu"],[data-slot="dropdown-menu-content"]'
         ),
       onImeRefocusSkipped: (active) => reportFloatingFocus(active),
       refreshImeContext: true

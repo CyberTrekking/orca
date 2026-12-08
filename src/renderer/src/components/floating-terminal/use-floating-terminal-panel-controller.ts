@@ -9,7 +9,7 @@ import { isFloatingWorkspaceInSettings } from '../../../../shared/settings/float
 import { useContextualTour } from '@/components/contextual-tours/use-contextual-tour'
 import { createFloatingTerminalPanelDragActions } from './geometry/floating-terminal-panel-drag-actions'
 import type { FloatingTerminalPanelProps } from './state/floating-terminal-panel-types'
-import { useFloatingTerminalCreateActions } from './workspace/use-floating-terminal-create-actions'
+import { floatingTerminalCreateActions } from './workspace/floating-terminal-create-actions'
 import { useFloatingTerminalFocusLifecycle } from './focus/use-floating-terminal-focus-lifecycle'
 import { useFloatingTerminalGlobalShortcutListeners } from './shortcuts/use-floating-terminal-global-shortcut-listeners'
 import { useFloatingTerminalGuestBridge } from './workspace/use-floating-terminal-guest-bridge'
@@ -70,8 +70,7 @@ export function useFloatingTerminalPanelController({
   const geometry = useFloatingTerminalPanelGeometry({
     ...storeState,
     ...localState,
-    needsTerminalCwd: open || hasNonBrowserFloatingTab,
-    needsMarkdownCwd: open
+    needsTerminalCwd: open || hasNonBrowserFloatingTab
   })
   useFloatingTerminalInitialFocusEffects({
     ...localState,
@@ -83,7 +82,6 @@ export function useFloatingTerminalPanelController({
     ...localState,
     open
   })
-  const createActions = useFloatingTerminalCreateActions(localState.markdownCwd)
   const focusReclaim = useFloatingTerminalPanelFocusReclaim({
     ...localState,
     hasVisibleFloatingTabs
@@ -93,7 +91,6 @@ export function useFloatingTerminalPanelController({
     ...localState,
     activeTabId,
     activeTabContentType,
-    ...createActions,
     ...maximize,
     open,
     onOpenChange
@@ -119,7 +116,7 @@ export function useFloatingTerminalPanelController({
     activeTabType,
     ...geometry,
     ...orchestrationVisibility,
-    ...createActions,
+    ...floatingTerminalCreateActions,
     ...focusReclaim,
     ...maximize,
     ...shortcuts,

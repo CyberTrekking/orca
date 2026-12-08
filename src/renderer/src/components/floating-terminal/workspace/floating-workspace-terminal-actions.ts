@@ -22,7 +22,6 @@ import { TOGGLE_FLOATING_TERMINAL_EVENT } from './floating-workspace-open-intent
 import { focusTerminalTabSurface } from '../../terminal-pane/input/focus/focus-terminal-tab-surface'
 import { keybindingMatchesAction } from '../../../../../shared/keybindings/matching'
 import type { KeybindingOverrides } from '../../../../../shared/keybindings/types'
-import './floating-workspace-tab-creation'
 import '../shortcuts/floating-workspace-shortcut-policy'
 
 type FloatingWorkspaceTabSwitchMode = 'same-type' | 'all-types' | 'terminal'
@@ -55,9 +54,7 @@ type EmptyFloatingWorkspaceCloseShortcutEvent = Pick<
   | 'stopPropagation'
 >
 
-export function getActiveFloatingWorkspaceGroup(
-  store: FloatingWorkspaceTabSwitchStore
-): TabGroup | null {
+function getActiveFloatingWorkspaceGroup(store: FloatingWorkspaceTabSwitchStore): TabGroup | null {
   const groups = store.groupsByWorktree[FLOATING_TERMINAL_WORKTREE_ID] ?? []
   const activeGroupId = store.activeGroupIdByWorktree[FLOATING_TERMINAL_WORKTREE_ID]
   if (activeGroupId) {
@@ -69,7 +66,7 @@ export function getActiveFloatingWorkspaceGroup(
   return groups.find((group) => group.activeTabId != null) ?? groups[0] ?? null
 }
 
-export function getFloatingWorkspaceVisibleTabs(
+function getFloatingWorkspaceVisibleTabs(
   store: FloatingWorkspaceTabSwitchStore,
   group: TabGroup
 ): TypeCyclableTab[] {
@@ -160,17 +157,6 @@ export function activateFloatingWorkspaceCyclableTab(
     if (workspace?.activePageId && typeof window !== 'undefined' && window.api?.browser) {
       void window.api.browser.notifyActiveTabChanged({ browserPageId: workspace.activePageId })
     }
-  }
-}
-
-export function selectFloatingWorkspaceTabByIndex(
-  store: FloatingWorkspaceTabSwitchStore,
-  index: number
-): void {
-  const group = getActiveFloatingWorkspaceGroup(store)
-  const next = group ? getFloatingWorkspaceVisibleTabs(store, group)[index] : undefined
-  if (next) {
-    activateFloatingWorkspaceCyclableTab(store, next)
   }
 }
 

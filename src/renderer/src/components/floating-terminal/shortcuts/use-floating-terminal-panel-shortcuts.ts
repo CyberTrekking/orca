@@ -8,10 +8,9 @@ import {
   matchFloatingWorkspacePanelOwnedAction,
   matchFloatingWorkspacePanelShortcut
 } from '@/components/floating-terminal/shortcuts/floating-workspace-shortcut-policy'
-import {
-  isFloatingWorkspaceTerminalInputTarget,
-  selectFloatingWorkspaceTabByIndex
-} from '@/components/floating-terminal/workspace/floating-workspace-terminal-actions'
+import { isFloatingWorkspaceTerminalInputTarget } from '@/components/floating-terminal/workspace/floating-workspace-terminal-actions'
+import { activateTabNumberShortcut } from '@/lib/keyboard/tab-number-shortcuts'
+import { dispatchWorkspaceTabCommand } from '@/lib/workspace/tabs/workspace-tab-commands'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
 import { requestTerminalTabRename } from '@/components/tab-bar/terminal-tabs/terminal-tab-rename-request'
 import { resolveTerminalAgentTabShortcut } from '@/components/terminal/keyboard-shortcuts/terminal-agent-tab-shortcut'
@@ -28,14 +27,12 @@ import type {
   FloatingPanelShortcutResolution,
   FloatingShortcutOutcome
 } from '../state/floating-terminal-panel-types'
-import { closeActiveFloatingTab } from '../workspace/floating-terminal-close-actions'
-import type { FloatingTerminalCreateActions } from '../workspace/use-floating-terminal-create-actions'
+import { floatingTerminalCreateActions } from '../workspace/floating-terminal-create-actions'
 import type { TabContentType } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
 import type { FloatingTerminalPanelLocalState } from '../state/use-floating-terminal-panel-local-state'
 import type { FloatingTerminalPanelMaximize } from '../geometry/use-floating-terminal-panel-maximize'
 
 type FloatingTerminalPanelShortcutsInput = Pick<FloatingTerminalPanelLocalState, 'panelRef'> &
-  FloatingTerminalCreateActions &
   FloatingTerminalPanelMaximize & {
     activeTabId: string | null
     activeTabContentType: TabContentType | null
@@ -43,14 +40,13 @@ type FloatingTerminalPanelShortcutsInput = Pick<FloatingTerminalPanelLocalState,
     onOpenChange: (open: boolean) => void
   }
 
+const closeFocusedFloatingTab = (): boolean =>
+  dispatchWorkspaceTabCommand({ type: 'close', worktreeId: FLOATING_TERMINAL_WORKTREE_ID })
+
 export function useFloatingTerminalPanelShortcuts({
   activeTabId,
   activeTabContentType,
   panelRef,
-  createFloatingTerminalTab,
-  createFloatingBrowserTab,
-  createFloatingMarkdownTab,
-  openFloatingMarkdownTab,
   toggleMaximized,
   open,
   onOpenChange
@@ -124,18 +120,18 @@ export function useFloatingTerminalPanelShortcuts({
       if (resolution.kind === 'create') {
         consume()
         if (resolution.action === 'tab.newTerminal') {
-          createFloatingTerminalTab()
+          floatingTerminalCreateActions.createFloatingTerminalTab()
         } else if (resolution.action === 'tab.newBrowser') {
           if (
             !ensureClientCreationActionAllowed(FLOATING_TERMINAL_WORKTREE_ID, 'managed-browser')
           ) {
             return 'handled'
           }
-          createFloatingBrowserTab()
+          floatingTerminalCreateActions.createFloatingBrowserTab()
         } else if (resolution.action === 'tab.newMarkdown') {
-          createFloatingMarkdownTab()
+          floatingTerminalCreateActions.createFloatingMarkdownTab()
         } else {
-          openFloatingMarkdownTab()
+          floatingTerminalCreateActions.openFloatingMarkdownTab()
         }
         return 'handled'
       }
@@ -143,13 +139,13 @@ export function useFloatingTerminalPanelShortcuts({
         if (resolution.focusedFloatingTerminal) {
           if (input.doubleTapModifier) {
             consume()
-            closeActiveFloatingTab()
+            closeFocusedFloatingTab()
             return 'handled'
           }
           return 'deferred'
         }
         consume()
-        if (!closeActiveFloatingTab()) {
+        if (!closeFocusedFloatingTab()) {
           onOpenChange(false)
         }
         return 'handled'
@@ -161,7 +157,7 @@ export function useFloatingTerminalPanelShortcuts({
       }
       if (resolution.kind === 'index') {
         consume()
-        selectFloatingWorkspaceTabByIndex(useAppStore.getState(), resolution.index)
+        activateTabNumberShortcut(resolution.index, FLOATING_TERMINAL_WORKTREE_ID)
         return 'handled'
       }
       if (resolution.action === 'tab.rename') {
@@ -180,15 +176,7 @@ export function useFloatingTerminalPanelShortcuts({
       }
       return 'handled'
     },
-    [
-      activeTabId,
-      createFloatingBrowserTab,
-      createFloatingMarkdownTab,
-      createFloatingTerminalTab,
-      onOpenChange,
-      openFloatingMarkdownTab,
-      toggleMaximized
-    ]
+    [activeTabId, onOpenChange, toggleMaximized]
   )
 
   const handleFloatingPanelShortcutAction = useCallback(

@@ -27,13 +27,14 @@ export function resolveTabNumberShortcutTarget(
   state: TabNumberShortcutState,
   index: number,
   /** Defaults to the bot catalog, as the tab bar reads it. */
-  homeBotFor?: HomeBotLookup | null
+  homeBotFor?: HomeBotLookup | null,
+  /** The workspace holding keyboard focus; defaults to the active one while it is shown. */
+  worktreeId = state.activeView === 'terminal' ? state.activeWorktreeId : null
 ): Tab | null {
-  if (state.activeView !== 'terminal' || state.activeWorktreeId === null || index < 0) {
+  if (worktreeId === null || index < 0) {
     return null
   }
 
-  const worktreeId = state.activeWorktreeId
   const groupId = state.activeGroupIdByWorktree[worktreeId]
   const group =
     state.groupsByWorktree[worktreeId]?.find((candidate) => candidate.id === groupId) ??
@@ -58,9 +59,9 @@ export function resolveTabNumberShortcutTarget(
   return tabById.get(orderedIds[index] ?? '') ?? null
 }
 
-export function activateTabNumberShortcut(index: number): boolean {
+export function activateTabNumberShortcut(index: number, workspaceId?: string): boolean {
   const store = useAppStore.getState()
-  const target = resolveTabNumberShortcutTarget(store, index)
+  const target = resolveTabNumberShortcutTarget(store, index, undefined, workspaceId)
   if (!target) {
     return false
   }

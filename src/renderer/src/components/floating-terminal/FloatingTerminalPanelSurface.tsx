@@ -12,6 +12,8 @@ import type { useFloatingTerminalPanelController } from './use-floating-terminal
 import type { Translate } from '@/i18n/use-translate'
 
 const NO_ACTIVITY_TERMINAL_PORTALS: [] = []
+// The w-16 grab area plus up to three icon-xs window controls.
+const WINDOW_CONTROLS_WIDTH = '10rem'
 
 export function renderFloatingTerminalPanelSurface(
   {
@@ -104,7 +106,7 @@ export function renderFloatingTerminalPanelSurface(
           >
             {surface.kind === 'empty' && (
               <div
-                className="h-(--app-header-height) shrink-0 cursor-grab border-b border-border bg-tab-bar active:cursor-grabbing"
+                className="h-(--app-header-height) shrink-0 cursor-grab bg-app-canvas active:cursor-grabbing"
                 data-floating-terminal-drag-handle
               />
             )}
@@ -144,6 +146,7 @@ export function renderFloatingTerminalPanelSurface(
                     isWorktreeActive={open}
                     isTabDragActive={isTabDragActive}
                     hoveredTabInsertion={hoveredTabInsertion}
+                    reservedTopRightWidth={WINDOW_CONTROLS_WIDTH}
                     // Floating scratch Markdown is local context rather than a repository review surface.
                     markdownAnnotationsEnabled={false}
                   />

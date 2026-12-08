@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
-import { useAppStore } from '@/store/index'
+import { activateTabNumberShortcut } from '@/lib/keyboard/tab-number-shortcuts'
+import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import { closeFloatingGuestTab } from './floating-terminal-close-actions'
-import { selectFloatingWorkspaceTabByIndex } from './floating-workspace-terminal-actions'
 import {
   FLOATING_WORKSPACE_GUEST_CLOSE_EVENT,
   FLOATING_WORKSPACE_GUEST_SELECT_INDEX_EVENT,
@@ -22,7 +22,7 @@ export function useFloatingTerminalGuestBridge(open: boolean): void {
     const handleGuestSelectIndex = (event: Event): void => {
       const detail = (event as CustomEvent<FloatingWorkspaceGuestSelectIndexDetail>).detail
       if (detail) {
-        selectFloatingWorkspaceTabByIndex(useAppStore.getState(), detail.index)
+        activateTabNumberShortcut(detail.index, FLOATING_TERMINAL_WORKTREE_ID)
       }
     }
     window.addEventListener(FLOATING_WORKSPACE_GUEST_CLOSE_EVENT, handleGuestClose)
