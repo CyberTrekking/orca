@@ -13,6 +13,7 @@ import '../browser-pane/host-guest/drag/webview-drag-passthrough'
 import { isPersonWorkspaceKey } from '../../../../shared/workspace/identity/person-workspace-key'
 
 import { ResizeHandle } from '../pane-resize/PaneSplitResizeHandle'
+import { MIN_SPLIT_RATIO } from '../pane-resize/pane-split-drag-ratio'
 
 function SplitNode({
   node,
@@ -23,6 +24,7 @@ function SplitNode({
   hasSplitGroups,
   edgesByGroupId,
   reservedTopRightWidth,
+  touchesTopRight,
   markdownAnnotationsEnabled,
   isTabDragActive,
   hoveredTabInsertion
@@ -35,6 +37,7 @@ function SplitNode({
   hasSplitGroups: boolean
   edgesByGroupId: ReadonlyMap<string, TabGroupEdgeTouch>
   reservedTopRightWidth: string | undefined
+  touchesTopRight: boolean
   markdownAnnotationsEnabled: boolean
   isTabDragActive: boolean
   hoveredTabInsertion: HoveredTabInsertion | null
@@ -70,6 +73,11 @@ function SplitNode({
 
   const isHorizontal = node.direction === 'horizontal'
   const ratio = node.ratio ?? 0.5
+  // The top-right strip keeps room for its tabs and actions beside the host's chrome; nested splits keep their sibling.
+  const secondPaneMinWidth =
+    isHorizontal && touchesTopRight && reservedTopRightWidth !== undefined
+      ? `min(calc(${reservedTopRightWidth} + 10rem), ${(1 - MIN_SPLIT_RATIO) * 100}%)`
+      : undefined
 
   return (
     <div
@@ -86,6 +94,7 @@ function SplitNode({
           hasSplitGroups={hasSplitGroups}
           edgesByGroupId={edgesByGroupId}
           reservedTopRightWidth={reservedTopRightWidth}
+          touchesTopRight={touchesTopRight && !isHorizontal}
           markdownAnnotationsEnabled={markdownAnnotationsEnabled}
           isTabDragActive={isTabDragActive}
           hoveredTabInsertion={hoveredTabInsertion}
@@ -105,7 +114,10 @@ function SplitNode({
             : setTabGroupSplitRatio(worktreeId, nodePath, nextRatio)
         }
       />
-      <div className="flex min-w-0 min-h-0 overflow-hidden" style={{ flex: `${1 - ratio} 1 0%` }}>
+      <div
+        className="flex min-w-0 min-h-0 overflow-hidden"
+        style={{ flex: `${1 - ratio} 1 0%`, minWidth: secondPaneMinWidth }}
+      >
         <SplitNode
           node={node.second}
           nodePath={nodePath.length > 0 ? `${nodePath}.second` : 'second'}
@@ -115,6 +127,7 @@ function SplitNode({
           hasSplitGroups={hasSplitGroups}
           edgesByGroupId={edgesByGroupId}
           reservedTopRightWidth={reservedTopRightWidth}
+          touchesTopRight={touchesTopRight && isHorizontal}
           markdownAnnotationsEnabled={markdownAnnotationsEnabled}
           isTabDragActive={isTabDragActive}
           hoveredTabInsertion={hoveredTabInsertion}
@@ -158,6 +171,7 @@ export function TabGroupSplitNodeTree({
       hasSplitGroups={hasSplitGroups}
       edgesByGroupId={edgesByGroupId}
       reservedTopRightWidth={reservedTopRightWidth}
+      touchesTopRight
       markdownAnnotationsEnabled={markdownAnnotationsEnabled}
       isTabDragActive={isTabDragActive}
       hoveredTabInsertion={hoveredTabInsertion}
