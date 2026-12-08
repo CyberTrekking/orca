@@ -42,6 +42,8 @@ export type WorkspaceCleanupGitEvidence = {
   merge?: WorkspaceCleanupMergeEvidence
   headOnRemote?: boolean
   atRiskLocalFiles: WorktreeAtRiskLocalFiles | null
+  /** Live branch ref from `git status` (`''` when detached); absent when Git was not read. */
+  branch?: string
   blockers: WorkspaceCleanupBlocker[]
 }
 
@@ -71,6 +73,8 @@ export type WorkspaceCleanupLocalGitEvidence = {
   checkedAt: number
   dirtyFileCount: number | null
   atRiskLocalFiles: WorktreeAtRiskLocalFiles
+  /** Live branch ref from `git status` (`''` when detached). */
+  branch?: string
 }
 
 /** Reads that depend on other refs: the base, coordinator, review and remotes. */
@@ -190,7 +194,8 @@ async function readLocalGitEvidence(
     upstreamBehind: hasUpstream ? behind : null,
     checkedAt,
     dirtyFileCount: countWorkspaceCleanupDirtyFiles(status),
-    atRiskLocalFiles: await readCleanupAtRiskLocalFiles(worktree, repo, signal)
+    atRiskLocalFiles: await readCleanupAtRiskLocalFiles(worktree, repo, signal),
+    branch: status.branch ?? ''
   }
 }
 
@@ -259,6 +264,7 @@ function combineGitEvidence({
     ...(refs.merge ? { merge: refs.merge } : {}),
     ...(refs.headOnRemote ? { headOnRemote: true } : {}),
     atRiskLocalFiles: local.atRiskLocalFiles,
+    ...(local.branch !== undefined ? { branch: local.branch } : {}),
     blockers
   }
 }
