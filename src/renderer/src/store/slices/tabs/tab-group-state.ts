@@ -52,8 +52,18 @@ export function resolveCreationTarget(
   if (groupId === FLOATING_TERMINAL_WORKTREE_ID) {
     return { worktreeId: FLOATING_TERMINAL_WORKTREE_ID, groupId: undefined }
   }
-  const owner = groupId ? findGroupAndWorktree(state.groupsByWorktree, groupId) : null
-  return { worktreeId: owner?.worktreeId ?? state.activeWorktreeId, groupId }
+  const holdsGroup = (worktreeId: string | null): worktreeId is string =>
+    worktreeId !== null &&
+    (state.groupsByWorktree[worktreeId] ?? []).some((group) => group.id === groupId)
+  // The active and floating workspaces own nearly every "+"; only another group pays for the full search.
+  const worktreeId =
+    !groupId || holdsGroup(state.activeWorktreeId)
+      ? state.activeWorktreeId
+      : holdsGroup(FLOATING_TERMINAL_WORKTREE_ID)
+        ? FLOATING_TERMINAL_WORKTREE_ID
+        : (findGroupAndWorktree(state.groupsByWorktree, groupId)?.worktreeId ??
+          state.activeWorktreeId)
+  return { worktreeId, groupId }
 }
 
 export function findTabByEntityInGroup(
