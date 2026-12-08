@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { activateTabNumberShortcut } from '@/lib/keyboard/tab-number-shortcuts'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
-import { closeFloatingGuestTab } from './floating-terminal-close-actions'
+import { dispatchWorkspaceTabCommand } from '@/lib/workspace/tabs/workspace-tab-commands'
 import {
   FLOATING_WORKSPACE_GUEST_CLOSE_EVENT,
   FLOATING_WORKSPACE_GUEST_SELECT_INDEX_EVENT,
@@ -16,7 +16,11 @@ export function useFloatingTerminalGuestBridge(open: boolean): void {
     const handleGuestClose = (event: Event): void => {
       const detail = (event as CustomEvent<FloatingWorkspaceGuestCloseDetail>).detail
       if (detail) {
-        closeFloatingGuestTab(detail.sourceId)
+        dispatchWorkspaceTabCommand({
+          type: 'close',
+          target: { kind: 'browser-source', sourceId: detail.sourceId },
+          floatingPanelGuestOwned: true
+        })
       }
     }
     const handleGuestSelectIndex = (event: Event): void => {

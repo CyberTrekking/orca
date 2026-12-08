@@ -9,7 +9,7 @@ import { isFloatingWorkspaceInSettings } from '../../../../shared/settings/float
 import { useContextualTour } from '@/components/contextual-tours/use-contextual-tour'
 import { createFloatingTerminalPanelDragActions } from './geometry/floating-terminal-panel-drag-actions'
 import type { FloatingTerminalPanelProps } from './state/floating-terminal-panel-types'
-import { floatingTerminalCreateActions } from './workspace/floating-terminal-create-actions'
+import { floatingTerminalCreateActions } from './workspace/use-floating-terminal-create-actions'
 import { useFloatingTerminalFocusLifecycle } from './focus/use-floating-terminal-focus-lifecycle'
 import { useFloatingTerminalGlobalShortcutListeners } from './shortcuts/use-floating-terminal-global-shortcut-listeners'
 import { useFloatingTerminalGuestBridge } from './workspace/use-floating-terminal-guest-bridge'

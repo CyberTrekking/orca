@@ -27,7 +27,7 @@ import type {
   FloatingPanelShortcutResolution,
   FloatingShortcutOutcome
 } from '../state/floating-terminal-panel-types'
-import { floatingTerminalCreateActions } from '../workspace/floating-terminal-create-actions'
+import { floatingTerminalCreateActions } from '../workspace/use-floating-terminal-create-actions'
 import type { TabContentType } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
 import type { FloatingTerminalPanelLocalState } from '../state/use-floating-terminal-panel-local-state'
 import type { FloatingTerminalPanelMaximize } from '../geometry/use-floating-terminal-panel-maximize'
