@@ -24740,7 +24740,6 @@
       "filesDropFailed": "Sürükleyip bıraktığınız dosyalar eklenemedi.",
       "filesUploadFailed": "Dosyalar yüklenemedi.",
       "filesResolveDroppedFailed": "Bırakılan dosyaların konumları belirlenemedi.",
-      "markdownCreateFailed": "Adsız markdown dosyası oluşturulamadı.",
       "markdownOpenFailed": "Markdown dosyası açılamadı.",
       "fileDuplicateFailed": "“{{name}}” çoğaltılamadı.",
       "fileCreateFailed": "“{{name}}” oluşturulamadı.",

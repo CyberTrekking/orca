@@ -24704,7 +24704,6 @@
       "filesDropFailed": "Impossible de déposer les fichiers.",
       "filesUploadFailed": "Impossible d'envoyer les fichiers.",
       "filesResolveDroppedFailed": "Impossible de résoudre les fichiers déposés.",
-      "markdownCreateFailed": "Impossible de créer le fichier Markdown sans titre.",
       "markdownOpenFailed": "Impossible d'ouvrir le fichier Markdown.",
       "fileDuplicateFailed": "Impossible de dupliquer « {{name}} ».",
       "fileCreateFailed": "Impossible de créer « {{name}} ».",

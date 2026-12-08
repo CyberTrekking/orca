@@ -24336,7 +24336,6 @@
       "filesDropFailed": "無法拖放檔案。",
       "filesUploadFailed": "無法上傳檔案。",
       "filesResolveDroppedFailed": "無法解析拖放的檔案。",
-      "markdownCreateFailed": "無法建立無標題 Markdown 檔案。",
       "markdownOpenFailed": "無法開啟 Markdown 檔案。",
       "fileDuplicateFailed": "無法建立「{{name}}」的副本。",
       "fileCreateFailed": "無法建立「{{name}}」。",

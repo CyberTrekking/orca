@@ -25723,7 +25723,6 @@
       "filesDropFailed": "Failed to drop files.",
       "filesUploadFailed": "Failed to upload files.",
       "filesResolveDroppedFailed": "Failed to resolve dropped files.",
-      "markdownCreateFailed": "Failed to create untitled markdown file.",
       "markdownOpenFailed": "Failed to open markdown file.",
       "fileDuplicateFailed": "Failed to duplicate '{{name}}'.",
       "fileCreateFailed": "Failed to create '{{name}}'.",
