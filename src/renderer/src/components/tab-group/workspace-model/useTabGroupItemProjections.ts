@@ -4,11 +4,9 @@ import type { BrowserWorkspace } from '../../../../../shared/browser/workspaces/
 import { groupedBy } from '../../../../../shared/collections/grouped-by'
 import type { Tab, TabGroup } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
-import { resolveUnifiedTabLabel } from '../../../../../shared/workspace-layout/tab-groups/tab-title-resolution'
 import type { useAppStore } from '../../../store/index'
 import { isEditorTabContentType } from '@/store/slices/editor/tabs/editor-tab-content-type'
 import { openFileIndex } from '@/store/slices/editor/tabs/workspace-editor-files'
-import { isFloatingWorkspaceId } from '../../../../../shared/workspace/identity/floating-workspace-worktree'
 
 type TabGroupAppState = ReturnType<typeof useAppStore.getState>
 
@@ -129,11 +127,7 @@ export function useTabGroupItemProjections({
   const terminalTabs = useMemo<TerminalTabItem[]>(
     () =>
       groupTabs
-        .filter(
-          (item) =>
-            item.contentType === 'terminal' &&
-            (!isFloatingWorkspaceId(worktreeId) || terminalTabById.has(item.entityId))
-        )
+        .filter((item) => item.contentType === 'terminal')
         .map((item) => {
           const terminalTab = terminalTabById.get(item.entityId)
           return {
@@ -141,15 +135,8 @@ export function useTabGroupItemProjections({
             unifiedTabId: item.id,
             ptyId: terminalTab?.ptyId ?? null,
             worktreeId,
-            title: resolveUnifiedTabLabel(
-              {
-                ...item,
-                quickCommandLabel: item.quickCommandLabel ?? terminalTab?.quickCommandLabel,
-                generatedLabel: item.generatedLabel ?? terminalTab?.generatedTitle
-              },
-              worktreeState.generatedTabTitlesEnabled,
-              item.label
-            ),
+            // Keep the raw live title; the strip resolves display names while agent identity reads the raw title.
+            title: item.label || terminalTab?.title || '',
             defaultTitle: terminalTab?.defaultTitle,
             quickCommandLabel: terminalTab?.quickCommandLabel ?? item.quickCommandLabel ?? null,
             generatedTitle: terminalTab?.generatedTitle ?? item.generatedLabel ?? null,
@@ -167,7 +154,7 @@ export function useTabGroupItemProjections({
             pendingActivationSpawn: terminalTab?.pendingActivationSpawn
           }
         }),
-    [groupTabs, terminalTabById, worktreeId, worktreeState.generatedTabTitlesEnabled]
+    [groupTabs, terminalTabById, worktreeId]
   )
 
   const browserItems = useMemo<GroupBrowserItem[]>(
