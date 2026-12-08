@@ -13,7 +13,7 @@ import type { Translate } from '@/i18n/use-translate'
 
 const NO_ACTIVITY_TERMINAL_PORTALS: [] = []
 // The w-16 grab area plus up to three icon-xs window controls.
-const WINDOW_CONTROLS_WIDTH = '10rem'
+const WINDOW_CONTROLS_WIDTH = 160
 
 export function renderFloatingTerminalPanelSurface(
   {
@@ -171,7 +171,7 @@ export function renderFloatingTerminalPanelSurface(
                 <FloatingTerminalEmptyState
                   onNewTerminal={() => createFloatingTerminalTab()}
                   onNewMarkdown={createFloatingMarkdownTab}
-                  onOpenMarkdown={openFloatingMarkdownTab}
+                  onOpenMarkdown={() => openFloatingMarkdownTab()}
                   onNewBrowser={createFloatingBrowserTab}
                   showNewBrowser={managedBrowserCreationEnabled}
                   onClose={() => onOpenChange(false)}

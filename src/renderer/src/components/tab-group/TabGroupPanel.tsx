@@ -125,7 +125,7 @@ export default function TabGroupPanel({
   isTopEdge?: boolean
   /** Off for scratch workspaces (the floating panel) whose markdown is not a review surface. */
   markdownAnnotationsEnabled?: boolean
-  reservedRightWidth?: string
+  reservedRightWidth?: number
   reserveClosedExplorerToggleSpace: boolean
   reserveCollapsedSidebarHeaderSpace: boolean
   isTabDragActive?: boolean

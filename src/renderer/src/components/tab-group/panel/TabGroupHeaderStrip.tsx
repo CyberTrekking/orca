@@ -25,7 +25,7 @@ type TabGroupHeaderStripProps = {
   hasSplitGroups: boolean
   isTopEdge?: boolean
   /** Overrides the right titlebar reserve for hosts that draw their own window chrome. */
-  reservedRightWidth?: string
+  reservedRightWidth?: number
   reserveClosedExplorerToggleSpace: boolean
   reserveCollapsedSidebarHeaderSpace: boolean
   hoveredTabInsertion: HoveredTabInsertion | null
