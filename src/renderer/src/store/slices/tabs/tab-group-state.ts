@@ -2,6 +2,7 @@ import type { Tab, TabGroup } from '../../../../../shared/workspace-layout/tab-g
 import { createNonSecureContextUuid as createBrowserUuid } from '../../../../../shared/identifiers/non-secure-context-uuid'
 import { ORCA_LAYOUT_OWNER_IS_MAIN } from '../../../../../shared/workspace-layout/layout-owner-switch'
 import { workspaceRootGroupId } from '../../../../../shared/workspace-layout/persistence/workspace-layout-minted-ids'
+import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import {
   replaceRecordEntries,
   replaceTabBuckets
@@ -40,6 +41,19 @@ export function findGroupAndWorktree(
     }
   }
   return null
+}
+
+/** The workspace a "+" action belongs to: the invoking group's owner, else the active one.
+ *  An empty floating panel has no group, so it passes the floating workspace ID instead. */
+export function resolveCreationTarget(
+  state: { groupsByWorktree: Record<string, TabGroup[]>; activeWorktreeId: string | null },
+  groupId: string | undefined
+): { worktreeId: string | null; groupId: string | undefined } {
+  if (groupId === FLOATING_TERMINAL_WORKTREE_ID) {
+    return { worktreeId: FLOATING_TERMINAL_WORKTREE_ID, groupId: undefined }
+  }
+  const owner = groupId ? findGroupAndWorktree(state.groupsByWorktree, groupId) : null
+  return { worktreeId: owner?.worktreeId ?? state.activeWorktreeId, groupId }
 }
 
 export function findTabByEntityInGroup(
