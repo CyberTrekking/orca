@@ -23603,6 +23603,7 @@
       "filesDropFailed": "ファイルをドロップできませんでした。",
       "filesUploadFailed": "ファイルをアップロードできませんでした。",
       "filesResolveDroppedFailed": "ドロップしたファイルを解決できませんでした。",
+      "markdownCreateFailed": "無題の Markdown ファイルを作成できませんでした。",
       "markdownOpenFailed": "Markdown ファイルを開けませんでした。",
       "fileDuplicateFailed": "「{{name}}」を複製できませんでした。",
       "fileCreateFailed": "「{{name}}」を作成できませんでした。",

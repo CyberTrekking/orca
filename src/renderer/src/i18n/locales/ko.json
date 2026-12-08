@@ -23853,6 +23853,7 @@
       "filesDropFailed": "파일을 놓지 못했습니다.",
       "filesUploadFailed": "파일을 업로드하지 못했습니다.",
       "filesResolveDroppedFailed": "놓은 파일을 확인하지 못했습니다.",
+      "markdownCreateFailed": "제목 없는 markdown 파일을 생성하지 못했습니다.",
       "markdownOpenFailed": "Markdown 파일을 열지 못했습니다.",
       "fileDuplicateFailed": "'{{name}}'을(를) 복제하지 못했습니다.",
       "fileCreateFailed": "'{{name}}'을(를) 만들지 못했습니다.",

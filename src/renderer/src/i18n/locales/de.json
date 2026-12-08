@@ -24681,6 +24681,7 @@
       "filesDropFailed": "Dateien konnten nicht abgelegt werden.",
       "filesUploadFailed": "Dateien konnten nicht hochgeladen werden.",
       "filesResolveDroppedFailed": "Abgelegte Dateien konnten nicht aufgelöst werden.",
+      "markdownCreateFailed": "Unbenannte Markdown-Datei konnte nicht erstellt werden.",
       "markdownOpenFailed": "Markdown-Datei konnte nicht geöffnet werden.",
       "fileDuplicateFailed": "„{{name}}“ konnte nicht dupliziert werden.",
       "fileCreateFailed": "„{{name}}“ konnte nicht erstellt werden.",

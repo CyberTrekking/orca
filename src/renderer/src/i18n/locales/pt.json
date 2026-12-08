@@ -25846,6 +25846,7 @@
       "filesDropFailed": "Falha ao soltar os arquivos.",
       "filesUploadFailed": "Falha ao enviar os arquivos.",
       "filesResolveDroppedFailed": "Falha ao resolver os arquivos soltos.",
+      "markdownCreateFailed": "Falha ao criar o arquivo markdown sem título.",
       "markdownOpenFailed": "Falha ao abrir o arquivo markdown.",
       "fileDuplicateFailed": "Falha ao duplicar '{{name}}'.",
       "fileCreateFailed": "Falha ao criar '{{name}}'.",

@@ -26136,6 +26136,7 @@
       "filesDropFailed": "Не удалось перетащить файлы.",
       "filesUploadFailed": "Не удалось загрузить файлы.",
       "filesResolveDroppedFailed": "Не удалось определить перетащенные файлы.",
+      "markdownCreateFailed": "Не удалось создать безымянный файл Markdown.",
       "markdownOpenFailed": "Не удалось открыть файл Markdown.",
       "fileDuplicateFailed": "Не удалось дублировать «{{name}}».",
       "fileCreateFailed": "Не удалось создать «{{name}}».",

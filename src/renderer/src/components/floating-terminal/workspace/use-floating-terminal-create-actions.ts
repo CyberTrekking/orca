@@ -6,21 +6,31 @@ import { openNewTerminalTabInWorkspace } from '@/store/terminals/tabs/creation/t
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import { openDocumentInFloatingWorkspace } from './open-document-in-floating-workspace'
 
-/** Floating creation goes through the shared workspace commands; the floating ID stands in for a group. */
+const focusedFloatingGroupId = (): string | undefined =>
+  useAppStore.getState().activeGroupIdByWorktree[FLOATING_TERMINAL_WORKTREE_ID]
+
+/** Floating creation goes through the shared workspace commands in the focused floating group; an empty
+ *  panel has none, so the floating ID stands in for it. */
 export const floatingTerminalCreateActions = {
   createFloatingTerminalTab: (): void => {
-    void openNewTerminalTabInWorkspace(useAppStore.getState, FLOATING_TERMINAL_WORKTREE_ID)
+    void openNewTerminalTabInWorkspace(
+      useAppStore.getState,
+      FLOATING_TERMINAL_WORKTREE_ID,
+      focusedFloatingGroupId()
+    )
   },
   createFloatingBrowserTab: (): void => {
     void useAppStore
       .getState()
-      .openNewBrowserTabInActiveWorkspace(FLOATING_TERMINAL_WORKTREE_ID)
+      .openNewBrowserTabInActiveWorkspace(focusedFloatingGroupId() ?? FLOATING_TERMINAL_WORKTREE_ID)
       .catch((error) => {
         toast.error(error instanceof Error ? error.message : String(error))
       })
   },
   createFloatingMarkdownTab: (): void => {
-    void useAppStore.getState().openNewMarkdownInActiveWorkspace(FLOATING_TERMINAL_WORKTREE_ID)
+    void useAppStore
+      .getState()
+      .openNewMarkdownInActiveWorkspace(focusedFloatingGroupId() ?? FLOATING_TERMINAL_WORKTREE_ID)
   },
   openFloatingMarkdownTab: (groupId?: string): void => {
     void (async () => {
@@ -28,7 +38,7 @@ export const floatingTerminalCreateActions = {
         const document = await window.api.app.pickFloatingMarkdownDocument()
         if (document) {
           openDocumentInFloatingWorkspace(useAppStore.getState().openFile, document, {
-            targetGroupId: groupId
+            targetGroupId: groupId ?? focusedFloatingGroupId()
           })
         }
       } catch (error) {

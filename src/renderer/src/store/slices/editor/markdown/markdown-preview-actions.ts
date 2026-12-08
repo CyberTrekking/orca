@@ -1,3 +1,4 @@
+import { translate } from '@/i18n/i18n'
 import { editorPlacementIntent } from '../tabs/editor-placement-intent'
 import type { EditorGet, EditorSet } from '../types/editor-set-get'
 import type { EditorSlice } from '../types/editor-slice'
@@ -69,7 +70,10 @@ export function createMarkdownPreviewActions(
             context.expectedExecutionHostId,
             context.assertOperationCurrent
           ),
-        'Failed to create untitled markdown file.'
+        translate(
+          'components.toastFallbacks.markdownCreateFailed',
+          'Failed to create untitled markdown file.'
+        )
       )
       if (created) {
         get().recordFeatureInteraction('markdown-file-created')
